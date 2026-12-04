@@ -165,3 +165,17 @@ In order to not have to set `PYTHONPATH` in every terminal you open, just add th
 ```bash
 echo "export PYTHONPATH=.:$PYTHONPATH" >> ~/.bashrc
 ```
+
+## Local Setup with UV 
+
+```sh
+# Create and activate the environment
+uv venv --python 3.10
+source .venv/bin/activate
+
+# Install the existing pinned dependencies
+uv pip install -r requirements/prod.txt -r requirements/dev.txt
+
+# Make the current lab's modules importable
+export PYTHONPATH=.
+```
